@@ -1111,26 +1111,55 @@ html.sb-collapsed .nav-item.active::before, .sidebar.collapsed .nav-item.active:
     transition: border-color 0.22s, background 0.22s;
 }
 .fb-choice:hover,
-.fb-choice:focus-visible { border-color: var(--accent); background: var(--secondary); outline: none; }
+.fb-choice:focus-visible { border-color: var(--accent);  outline: none; }
 .fb-choice > i { font-size: 1.15rem; color: var(--accent); }
 .fb-choice strong { display: block; font-family: var(--font-display); font-size: 0.92rem; }
 .fb-choice span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 .fb-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 0.75rem; color: var(--muted); }
 .fb-error { margin-top: 10px; font-size: 0.8rem; color: #e11d48; }
-#messageBtn{
-    border: 1px solid var(--muted);
-    transition: border-color 0.22s;
+
+#messageBtn {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid transparent;
+    background:
+            linear-gradient(var(--bg), var(--bg)) padding-box,
+            conic-gradient(
+                    from var(--angle),
+                    var(--bg),
+                    var(--accent),
+                    #690171,
+                    var(--accent),
+                    var(--bg)
+            ) border-box;
+
+    animation: borderOrbit 4s linear infinite;
+    transition: transform 0.25s ease;
 }
-#messageBtn:hover{
-    border-color: var(--accent);
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
 }
+
+@keyframes borderOrbit {
+    to {
+        --angle: 360deg;
+    }
+}
+
+#messageBtn:hover {
+    animation-duration: 1.2s;
+}
+
 /* Color picker */
 .color-picker { display: flex; gap: 8px; flex-wrap: wrap; }
 .cp-swatch {
     width: 28px; height: 28px;
     border-radius: 50%;
     background: var(--sw);
-    border: 2px solid transparent;
+    border: 1px solid transparent;
     cursor: pointer;
     transition: transform 0.15s, border-color 0.15s;
     display: flex; align-items: center; justify-content: center;
