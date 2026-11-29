@@ -33,7 +33,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; le
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 10px; font-size: .88rem; font-weight: 600; border: 1px solid transparent; transition: transform .15s, background .2s, border-color .2s; }
-.btn.lg { padding: 14px 28px; font-size: 1rem; }
+.btn.lg {padding: 6px 14px;font-size: 1rem;}
 .btn.solid { background: var(--accent); color: #0b0e14; }
 .btn.solid:hover { background: #d0d5dc; transform: translateY(-2px); }
 .btn.ghost { border-color: var(--border); color: var(--text); }
