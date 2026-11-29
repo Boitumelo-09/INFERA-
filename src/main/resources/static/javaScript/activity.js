@@ -22,7 +22,8 @@ function buildTrendChart() {
     const values = JSON.parse(wrap.dataset.values || '[]');
     if (!values.length) return;
 
-    const W = 700, H = 260, padTop = 20, padBottom = 28, padLeft = 34;    const chartH = H - padTop - padBottom;
+    const W = 700, H = 260, padTop = 20, padBottom = 28, padLeft = 34;
+    const chartH = H - padTop - padBottom;
     const chartW = W - padLeft - 15;
     const max = Math.max(...values, 1);
     const stepX = chartW / (values.length - 1);
@@ -198,7 +199,7 @@ function buildTrendDescription(values) {
         else trendPhrase = `holding steady week over week`;
     }
 
-    el.innerHTML = `<strong>${total}</strong> actions logged over the last 30 days — averaging <strong>${avg}</strong> per day, ${trendPhrase}.`;
+    el.innerHTML = `<strong>${total}</strong> actions logged over the last 30 days : averaging <strong>${avg}</strong> per day, ${trendPhrase}.`;
     /* ─── LOG FILTER PILLS — client-side; the server tags every row, JS only toggles visibility ─── */
     (function () {
         const log = $('#actLog'), title = $('#actLogTitle'), empty = $('#actEmpty');

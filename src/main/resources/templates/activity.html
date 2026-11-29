@@ -8,7 +8,7 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title th:text="${pageTitle}">Activity — INFERA</title>
+    <title th:text="${pageTitle}"></title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,19 +71,19 @@
 
             <div class="act-stat-card">
                 <div class="asc-icon"><i class="bi bi-trophy"></i></div>
-                <div class="asc-value" th:text="${longestStreak}">0</div>
+                <div class="asc-value" th:text="${longestStreak}"></div>
                 <div class="asc-label">Longest streak (days)</div>
             </div>
 
             <div class="act-stat-card">
                 <div class="asc-icon"><i class="bi bi-activity"></i></div>
-                <div class="asc-value" th:text="${totalActivities}">0</div>
+                <div class="asc-value" th:text="${totalActivities}"></div>
                 <div class="asc-label">Total actions logged</div>
             </div>
 
             <div class="act-stat-card">
                 <div class="asc-icon"><i class="bi bi-tags"></i></div>
-                <div class="asc-value" th:text="${tagCount}">0</div>
+                <div class="asc-value" th:text="${tagCount}"></div>
                 <div class="asc-label">Tags in my workspaces</div>
             </div>
         </div>

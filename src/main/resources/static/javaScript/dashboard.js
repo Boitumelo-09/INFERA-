@@ -145,7 +145,7 @@ newWorkspaceForm?.addEventListener('submit', e => {
     if (!name) {
         e.preventDefault();               // only block if invalid
         nameInput?.focus();
-        nameInput?.style.setProperty('border-color', '#ef4444');
+        nameInput?.style.setProperty('border-color', '#800f0f');
         // NOTE: removed window.location.reload() that used to be here —
         // reloading on a failed validation wipes the open modal and
         // anything else the user typed. We just block submission and
@@ -235,11 +235,11 @@ $$('.ws-card[data-workspace]').forEach(card => {
     const csrfEl     = document.getElementById('fbCsrf');
 
     const COPY = {
-        REVIEW:     { title: 'Leave a review',    prompt: 'How has INCAPTUR been for you?',
+        REVIEW:     { title: 'Leave a review',    prompt: 'How has incaptur been for you?',
             placeholder: 'What do you like? What could be better?' },
         ISSUE:      { title: 'Report an issue',   prompt: 'What went wrong?',
             placeholder: 'What did you do, what did you expect, and what happened instead?' },
-        SUGGESTION: { title: 'Suggest a feature', prompt: 'What should INCAPTUR do?',
+        SUGGESTION: { title: 'Suggest a feature', prompt: 'What should incaptur do?',
             placeholder: 'Describe the idea and the problem it would solve.' }
     };
 
