@@ -84,17 +84,7 @@ public class ActivityService {
                 .count();
     }
 
-    // Mon..Sun counts for the dashboard bar chart
-    public java.util.List<Integer> getWeeklyDailyCounts(User user) {
-        Integer[] counts = new Integer[7];
-        java.util.Arrays.fill(counts, 0);
-        for (Activity a : getThisWeekActivities(user)) {
-            int dayIdx = a.getCreatedAt().getDayOfWeek().getValue() - 1; // Mon=0..Sun=6
-            counts[dayIdx]++;
-        }
-        return java.util.Arrays.asList(counts);
-    }
-
+ 
     // add methods
     public long getTotalActivityCount(User user) {
         return activityRepository.countByUser(user);
