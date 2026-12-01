@@ -14,7 +14,22 @@ const MAX_WAIT_MS = 15000;
 let printing = false;
 
 const PRINT_CSS = `
-@page { size: A4; margin: 18mm 16mm; }
+@page { size: A4; margin: 0 0 5mm 0; }
+@page {
+    @bottom-center {
+        content: "Page " counter(page) " of " counter(pages);
+        font: 8.5pt -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: #8a8f98;
+    }
+}
+/* Margins are built inside the page instead of by @page: with a zero page margin the browser has no
+   strip to print its own date, title and page address in. The spacer rows repeat on every page. */
+html body { padding: 0 16mm; }
+.sheet { width: 100%; margin: 0; border-collapse: collapse; }
+.sheet > thead > tr > td, .sheet > tbody > tr > td, .sheet > tfoot > tr > td { border: 0; padding: 0; background: none; }
+.sheet > tbody > tr, .sheet > tbody > tr > td { break-inside: auto; page-break-inside: auto; }
+.sheet-gap { height: 18mm; }
+.sheet tfoot .sheet-gap { height: 13mm; } /* the 5mm page margin above supplies the rest of the bottom space */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #fff; color: #111; }
 body {
@@ -22,8 +37,13 @@ body {
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
     overflow-wrap: break-word;
 }
-.pdf-title { font-size: 22pt; line-height: 1.2; font-weight: 700; margin: 0 0 4pt; }
-.pdf-meta { color: #666; font-size: 9.5pt; margin: 0 0 14pt; padding-bottom: 8pt; border-bottom: 1px solid #ddd; }
+.pdf-brand {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 0 0 14pt; padding-bottom: 6pt; border-bottom: 1px solid #e3e5e8;
+    font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: #8a8f98;
+}
+.pdf-brand-date { letter-spacing: .02em; text-transform: none; }
+.pdf-title { font-size: 24pt; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; margin: 0 0 16pt; }
 
 h1, h2, h3 { line-height: 1.25; margin: 1.1em 0 .4em; break-after: avoid; }
 h1 { font-size: 17pt; } h2 { font-size: 14pt; } h3 { font-size: 12pt; }
@@ -119,7 +139,8 @@ function hasPrintableContent(root) {
         !!root.querySelector('img, table, hr, [data-type="inline-math"], [data-type="block-math"]');
 }
 
-function buildDocument(title, meta, bodyHtml) {
+function buildDocument(title, bodyHtml) {
+    const exportDate = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
     return `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -128,15 +149,21 @@ function buildDocument(title, meta, bodyHtml) {
 <link rel="stylesheet" href="${KATEX_CSS}">
 <style>${PRINT_CSS}</style>
 </head><body>
-<header>
-  <div class="pdf-title">${escapeHtml(title)}</div>
-  ${meta ? `<div class="pdf-meta">${escapeHtml(meta)}</div>` : ''}
-</header>
-<main>${bodyHtml}</main>
+<table class="sheet">
+  <thead><tr><td><div class="sheet-gap"></div></td></tr></thead>
+  <tbody><tr><td>
+    <header>
+      <div class="pdf-brand"><span>INCAPTUR</span><span class="pdf-brand-date">${exportDate}</span></div>
+      <div class="pdf-title">${escapeHtml(title)}</div>
+    </header>
+    <main>${bodyHtml}</main>
+  </td></tr></tbody>
+  <tfoot><tr><td><div class="sheet-gap"></div></td></tr></tfoot>
+</table>
 </body></html>`;
 }
 
-export async function printNote({ title = 'Note', meta = '', noteId = null, html = '' }) {
+export async function printNote({ title = 'Note', noteId = null, html = '' }) {
     if (printing) return;
     if (!html || !html.trim()) { window.showToast?.('Nothing to export: the note is empty.'); return; }
     printing = true;
@@ -172,7 +199,7 @@ export async function printNote({ title = 'Note', meta = '', noteId = null, html
         iframe.setAttribute('aria-hidden', 'true');
         iframe.tabIndex = -1;
         iframe.style.cssText = 'position:fixed;left:-10000px;top:0;width:210mm;height:297mm;border:0;';
-        iframe.srcdoc = buildDocument(fileTitle, meta, body.innerHTML);
+        iframe.srcdoc = buildDocument(fileTitle, body.innerHTML);
 
         const loaded = new Promise(resolve => {
             iframe.addEventListener('load', resolve, { once: true });
