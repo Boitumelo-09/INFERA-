@@ -1358,7 +1358,7 @@
 .view-note-body blockquote {
     border-left: 3px solid var(--ws-color, var(--accent));
     background: rgba(255, 255, 255, 0.03);
-    padding: 8px 16px;
+    padding: 1px 16px;
     margin: 12px 0;
     color: var(--muted);
     border-radius: 0 6px 6px 0;
