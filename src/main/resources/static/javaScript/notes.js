@@ -37,28 +37,7 @@ window.addEventListener('resize', () => {
     if (window.innerWidth >= 992) closeSidebar();
 });
 
-/* ───────────────────────────────────────────────────────────────────
-   TOAST
-─────────────────────────────────────────────────────────────────── */
-function showToast(msg, type = 'success') {
-    const toast     = $('#inferaToast');
-    const toastMsg  = $('#toastMsg');
-    const toastIcon = $('#toastIcon');
-    if (!toast) return;
 
-    toastMsg.textContent = msg;
-    toastIcon.className  = 'toast-icon' + (type === 'error' ? ' error' : '');
-    toastIcon.innerHTML  = type === 'error'
-        ? '<i class="bi bi-exclamation-circle"></i>'
-        : '<i class="bi bi-check2-circle"></i>';
-
-    toast.classList.add('show');
-    clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => toast.classList.remove('show'), 3200);
-}
-function escapeHtml(str) {
-    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
 
 /* ───────────────────────────────────────────────────────────────────
    VIEW NOTE MODAL — the default action when clicking a row
@@ -120,6 +99,10 @@ const viewNoteDialog     = $('#viewNoteDialog');
 const viewNoteExpandBtn  = $('#viewNoteExpandBtn');
 let isTheaterMode = false;
 
+//AI FEATURE BUTTON( MAY COME SOON || MAY NOT COME AT ALL)
+const theaterAiButton    = $('#theaterAiBtn');
+theaterAiButton.style.display = 'none';
+//AI FEATURE BUTTON( MAY COME SOON || MAY NOT COME AT ALL)
 // Only relevant in theater/focus mode — a normal-sized modal never
 // needs jump arrows. Container is resolved at runtime (see
 // getModalScrollContainer) rather than assumed, since we don't know
@@ -255,11 +238,8 @@ async function exportCurrentNoteToPdf() {
     if (!raw || raw === 'null' || !raw.trim()) { window.showToast?.('Nothing to export: this note is empty.'); return; }
 
     const renderer = await waitForViewRenderer();
-    const wsName   = row.dataset.workspaceName || '';
-    const dateText = row.querySelector('.nri-date span')?.textContent || '';
     renderer.print({
         title: row.dataset.title || 'Note',
-        meta: [wsName, dateText && `Updated ${dateText}`].filter(Boolean).join('  ·  '),
         noteId: row.dataset.id,
         html: renderer.render(raw),
     });

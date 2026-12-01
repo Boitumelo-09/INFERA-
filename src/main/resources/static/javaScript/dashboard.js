@@ -24,22 +24,6 @@
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
-function showToast(msg, type = 'success') {
-    const toast    = $('#inferaToast');
-    const toastMsg = $('#toastMsg');
-    const toastIcon = $('#toastIcon');
-    if (!toast) return;
-
-    toastMsg.textContent = msg;
-    toastIcon.className  = 'toast-icon' + (type === 'error' ? ' error' : '');
-    toastIcon.innerHTML  = type === 'error'
-        ? '<i class="bi bi-exclamation-circle"></i>'
-        : '<i class="bi bi-check2-circle"></i>';
-
-    toast.classList.add('show');
-    clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => toast.classList.remove('show'), 3200);
-}
 
 
 /* ───────────────────────────────────────────────────────────────────

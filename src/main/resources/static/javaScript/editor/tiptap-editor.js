@@ -21,7 +21,7 @@ const editor = new Editor({
     element: mountEl,
     extensions: [
         ...getSharedExtensions(),
-        Placeholder.configure({ placeholder: 'Start capturing your idea...' }),
+        Placeholder.configure({ placeholder: 'You may start capturing your idea...' }),
         
     ],
     content: parseDocumentJson(window.__NOTE_RAW_CONTENT__ || ''),
