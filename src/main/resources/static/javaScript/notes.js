@@ -99,6 +99,10 @@ const viewNoteDialog     = $('#viewNoteDialog');
 const viewNoteExpandBtn  = $('#viewNoteExpandBtn');
 let isTheaterMode = false;
 
+//AI FEATURE BUTTON( MAY COME SOON || MAY NOT COME AT ALL)
+const theaterAiButton    = $('#theaterAiBtn');
+theaterAiButton.style.display = 'none';
+//AI FEATURE BUTTON( MAY COME SOON || MAY NOT COME AT ALL)
 // Only relevant in theater/focus mode — a normal-sized modal never
 // needs jump arrows. Container is resolved at runtime (see
 // getModalScrollContainer) rather than assumed, since we don't know
