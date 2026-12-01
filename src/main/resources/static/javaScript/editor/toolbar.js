@@ -202,10 +202,8 @@ async function exportPdf(editor) {
         return;
     }
     const title = document.querySelector(NOTE_TITLE_SELECTOR)?.value?.trim() || 'Untitled note';
-    const printed = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
     await printNote({
         title,
-        meta: `Printed ${printed}`,
         noteId: window.__NOTE_ID__,
         html: window.__inferaViewRenderer.render(JSON.stringify(editor.getJSON())),
     });
