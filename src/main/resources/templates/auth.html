@@ -197,6 +197,7 @@
 <script th:src="'https://www.google.com/recaptcha/api.js?render=' + ${recaptchaSiteKey}"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="/static/javaScript/auth.js" th:src="@{/javaScript/auth.js}"></script>
+
 <script>
     document.addEventListener("DOMContentLoaded", () => {
         const params = new URLSearchParams(window.location.search);
